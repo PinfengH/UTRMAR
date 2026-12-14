@@ -1,0 +1,15 @@
+{
+  "checkpoint": "checkpoints/fivespecies_categorical.pth",
+  "output": "runs/fivespecies_mrl_categorical/sequences.fasta",
+  "task": "mrl",
+  "num_sequences": 1000,
+  "batch_size": 256,
+  "steps": 1,
+  "temperature": 1.0,
+  "guidance_scale": 40.0,
+  "guidance_temperature": 1.0,
+  "guidance_start": 0.3,
+  "seed": 1,
+  "device": "cuda",
+  "lengths_json": "configs/lengths/fivespecies_mrl.json"
+}

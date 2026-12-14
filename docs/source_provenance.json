@@ -1,0 +1,122 @@
+[
+  {
+    "source": "models/mar_model.py",
+    "release": "src/utrmar/model.py",
+    "source_sha256": "34916c1e9c06f7892b4d68f022702979e314a33678f9007065db7af43f8e59ac"
+  },
+  {
+    "source": "util/loader.py",
+    "release": "src/utrmar/data.py",
+    "source_sha256": "096a363756af4fbc71dc03d81788454c17fbd2cda886d0a6c2ebd5856710f6b8"
+  },
+  {
+    "source": "util/misc.py",
+    "release": "src/utrmar/training_utils.py",
+    "source_sha256": "6260e5d3ee43dfbef099cd7a12d71be2efeb7035432060eb2a59599f2c4a45c7",
+    "release_note": "Replaced by a minimal UTRMAR utility implementation; historical source is recorded for traceability, not copied into the release."
+  },
+  {
+    "source": "util/run_logging.py",
+    "release": "src/utrmar/run_logging.py",
+    "source_sha256": "75db66671c5e9d99bea11523870ccf767b5aed06d40f047b9347d052f6a52205"
+  },
+  {
+    "source": "util/reward_loader.py",
+    "release": "src/utrmar/reward_data.py",
+    "source_sha256": "52d606aa030bc621e87d91e5f88833726dff19a20788512908054394ff32bae9"
+  },
+  {
+    "source": "engine_mar.py",
+    "release": "src/utrmar/engine.py",
+    "source_sha256": "6303ea66a6f91fe78248ac6bc8bf1cccfeeff38c70957f58253dda6616450513"
+  },
+  {
+    "source": "models/reward_mrl_clean.py",
+    "release": "src/utrmar/predictors/mrl_evaluator.py",
+    "source_sha256": "e780f4a305bdf2fcf70858d9bbec8e7e8b2a3c3526d53ddee700b4c7ff7a8df9"
+  },
+  {
+    "source": "models/utr_insight_predictor.py",
+    "release": "src/utrmar/predictors/utr_insight.py",
+    "source_sha256": "b5237618127893e7cee750b17921d0920478d5cf6355a0df607af02087ea0486"
+  },
+  {
+    "source": "models/mttrans3r_te_predictor.py",
+    "release": "src/utrmar/predictors/mttrans3r.py",
+    "source_sha256": "8667e5512da8afd34de6016c5cfae551a4b022e9bd12c9a9f605883a606b3130"
+  },
+  {
+    "source": "models/utrlm_mrl_predictor.py",
+    "release": "src/utrmar/predictors/utrlm_mrl.py",
+    "source_sha256": "5df6069b5787c56fde790e385a3156687cc34bdaa638d45b4caa2eba7f0225df"
+  },
+  {
+    "source": "models/utrlm_te_predictor.py",
+    "release": "src/utrmar/predictors/utrlm_te.py",
+    "source_sha256": "a0b3a574cfca32689dd6f9f6ad5304200484aaeae4f32c47bb019a11284d0b6c"
+  },
+  {
+    "source": "train_mar_old.py",
+    "release": "src/utrmar/train.py",
+    "source_sha256": "51d21d1ef4ea9075b3f472068ddb5d4b8d49239ede20743f37b2c571019a4cde"
+  },
+  {
+    "source": "train_reward_mrl_human_varylen.py",
+    "release": "src/utrmar/train_mrl_evaluator.py",
+    "source_sha256": "d75a9ff054b4fe960a75b0847228c223c7fd5e9619da730767cfc5eef8cb2f8e"
+  },
+  {
+    "source": "generate_fast_seqprop_utr_baseline.py",
+    "release": "src/utrmar/baselines/fast_seqprop.py",
+    "source_sha256": "a53276f9f637667ffd63f13fba1397b8b1a1aa81ef930efd29a063ddc3e03433"
+  },
+  {
+    "source": "generate_mobo5utr_utr_baseline.py",
+    "release": "src/utrmar/baselines/mobo5utr.py",
+    "source_sha256": "39d293dd81e544b5c512b104ca630328d8fc26d3f174efe53a1e659f1e3167e1"
+  },
+  {
+    "source": "train_mar.py",
+    "release": "src/utrmar/training.py",
+    "retained_functions": [
+      "_optional_positive_int",
+      "compute_total_loss",
+      "resolve_checkpoint_path",
+      "run_epoch",
+      "save_checkpoint"
+    ],
+    "source_sha256": "bcc1aad56f41942eb6e545bc96f3ffe4397b2fa04b747da75b2a2b9c9c820130"
+  },
+  {
+    "source": "sample_utrmar_l2r_human_25to100.py",
+    "release": "src/utrmar/experiments/supervised.py",
+    "retained_functions": [
+      "apply_prefix_classifier_reweighting",
+      "build_attention_mask_from_lengths",
+      "build_sequences_from_token_ids",
+      "finalize_guidance_diagnostics",
+      "generate_utrmar_l2r_sequences",
+      "init_guidance_diagnostics",
+      "load_fudge_classifier",
+      "resolve_checkpoint_file",
+      "score_fudge_candidates",
+      "update_guidance_diagnostics"
+    ],
+    "source_sha256": "9b9c47da2b781216b27d1d14e05aba895f0e6e69cb192d01726713e95726ae4d"
+  },
+  {
+    "source": "generate_utrgan_mrl_matched_sequences.py",
+    "source_sha256": "e6a19e0fb02fa82a718dd7e5f826f7724f3e0a886fbba1f6fe818798b3a1d648",
+    "release_note": "Optional UTRGAN adapter, with portable upstream paths."
+  },
+  {
+    "source": "generate_utrgan_te_matched_sequences.py",
+    "source_sha256": "6a10aa2ee5bce9ca3e8090ee5e7f0e993766eb8ad733a71058d4846f6d73df50",
+    "release_note": "Optional UTRGAN adapter, with portable upstream paths."
+  },
+  {
+    "source": "train_utrgan_human_25to100.py",
+    "source_sha256": "1237073f1f6291084df562f6ab53bad31b9b8901015aaec41a8b62ef23ecb7ab",
+    "release_note": "Optional UTRGAN adapter, with portable upstream paths."
+  }
+]

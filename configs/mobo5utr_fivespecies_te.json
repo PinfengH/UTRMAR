@@ -1,0 +1,16 @@
+{
+  "dataset": "fivespecies",
+  "task": "te",
+  "reference_fasta": "data/fivespecies/reference_te.fasta",
+  "output_dir": "runs/mobo5utr_fivespecies_te",
+  "dnabert_path": "third_party/dnabert3",
+  "num_sequences": 1000,
+  "num_initial": 512,
+  "rounds": 32,
+  "proposals_per_sequence": 16,
+  "feature_dim": 16,
+  "gp_train_size": 512,
+  "gp_maxiter": 75,
+  "seed": 2013,
+  "device": "cuda"
+}

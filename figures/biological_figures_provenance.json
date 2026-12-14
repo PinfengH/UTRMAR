@@ -1,0 +1,64 @@
+{
+  "original_plotting_sources": [
+    "analyze_biological_significance_human_25to100.py",
+    "evaluate_biological_constraint_guidance_human_50nt.py"
+  ],
+  "inputs": [
+    {
+      "path": "results/figure_data/biological/uaug_per_sequence.csv",
+      "sha256": "6df7c3a667fbc20aab026361e7f2b068f190cea7bc23e7734121090c8ac1f30d"
+    },
+    {
+      "path": "results/figure_data/biological/proximal_kmer_enrichment_3mer.csv",
+      "sha256": "fdbaa9cd61a4134aa72f69ec4ad2090641ad129033791dce031c613831293e68"
+    },
+    {
+      "path": "results/figure_data/biological/run_summary.json",
+      "sha256": "13c2e80327871fce993b33709722ddb1a76db416362654eb95f3eea63db8793d"
+    },
+    {
+      "path": "results/figure_data/constraints/per_sequence_metrics.csv",
+      "sha256": "82d5f57cf8823f71d357760bce11b4d1e6324c980b2dd7f00ed8c0b63afe4f2d"
+    },
+    {
+      "path": "results/figure_data/constraints/group_summary.csv",
+      "sha256": "4755707fa2fb85f3a60f58f131d11a1c034f0d14d2edf11c55cc875e9866cf75"
+    }
+  ],
+  "figure3": {
+    "top_3mers": [
+      "CCC",
+      "AUG",
+      "GGC",
+      "CGC",
+      "GGG",
+      "CGG",
+      "GCC",
+      "UUC",
+      "UUU",
+      "GCG"
+    ],
+    "group_sizes": {
+      "human_high_mrl_anchor": 4184,
+      "human_low_mrl_anchor": 4184,
+      "natural_reference": 1000,
+      "utrmar_unguided": 1000,
+      "utrmar_guided": 1000
+    },
+    "count_encoding": "Scott-bandwidth violins restricted to the observed count range.",
+    "enrichment_encoding": "Paired horizontal bars on one continuous linear axis; original values and ordering."
+  },
+  "figure4": {
+    "group_means": {
+      "top_like_constrained_unguided": 5.804934319734573,
+      "kozak_constrained_guided": 5.880454370975494,
+      "unconstrained_unguided": 5.471379913330078,
+      "top_like_constrained_guided": 6.030242463588714,
+      "kozak_constrained_unguided": 5.5696663076877595
+    },
+    "constraint_satisfaction_verified": true,
+    "violin_bandwidth": "Scott; identical rule to the original matplotlib violinplot",
+    "summary_markers": "Black dots show means; thin vertical segments span Q1-Q3 and horizontal ticks show medians."
+  },
+  "saved_metadata_note": "The saved unconstrained_unguided rows have guidance_enabled=True, whereas the current generation source explicitly passes guidance_enabled=False for this group. Plots retain the original group names and numerical results; metadata was not rewritten."
+}

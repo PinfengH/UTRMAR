@@ -1,0 +1,62 @@
+{
+  "script": "scripts/plot_guidance_sensitivity_main.py",
+  "inputs": [
+    {
+      "path": "results/figure_data/sensitivity/sweep_summary.csv",
+      "sha256": "c7f9898b9bee2979ed787a6e774f99a8595240d6d29be73d7cdcc9265841c805"
+    },
+    {
+      "path": "results/figure_data/sensitivity/interaction_summary.csv",
+      "sha256": "4c92c2622ecff359a9e75c00f4db3a0a41f1b3f9020a76f90489df62b7747a69"
+    }
+  ],
+  "joint_configurations": 27,
+  "sequences_per_configuration": 1000,
+  "individual_default": {
+    "sweep_name": "guidance_scale",
+    "parameter_name": "guidance_scale",
+    "parameter_value": 20.0,
+    "setting_id": "scale_20__temp_1__start_0p3",
+    "is_default": "True",
+    "guidance_scale": 20.0,
+    "guidance_start_filled_fraction": 0.3,
+    "guidance_temperature": 1.0,
+    "guidance_enabled": "True",
+    "sequence_count": 1000.0,
+    "independent_mrl_mean": 5.956000693321228,
+    "independent_mrl_median": "6.12980318069458",
+    "independent_mrl_p10": "4.908864259719849",
+    "independent_mrl_p90": "6.549834871292115",
+    "utr_insight_mean": "6.268914421081543",
+    "utr_insight_median": "6.348855972290039",
+    "four_mer_corr": 0.7568449461903953,
+    "diversity": "0.5834181308746338",
+    "diversity_median": "0.5753424763679504",
+    "unique_sequence_ratio": 1.0,
+    "exact_duplicate_ratio": "0.0",
+    "mfe_mean": -14.441609382629395,
+    "mfe_median": "-12.75"
+  },
+  "joint_default": {
+    "setting_id": "scale_20__temp_1__start_0p3",
+    "guidance_scale": 20.0,
+    "guidance_start_filled_fraction": 0.3,
+    "guidance_temperature": 1.0,
+    "guidance_enabled": "True",
+    "sequence_count": 1000.0,
+    "independent_mrl_mean": 5.932195122480392,
+    "independent_mrl_median": "6.121662378311157",
+    "independent_mrl_p10": "4.891265916824341",
+    "independent_mrl_p90": "6.541786336898804",
+    "utr_insight_mean": "6.223929817676544",
+    "utr_insight_median": "6.304128408432007",
+    "four_mer_corr": 0.7327393120758295,
+    "diversity": "0.583793044090271",
+    "diversity_median": "0.5760869383811951",
+    "unique_sequence_ratio": 1.0,
+    "exact_duplicate_ratio": "0.0",
+    "mfe_mean": -14.091279983520508,
+    "mfe_median": "-12.699999809265137"
+  },
+  "note": "Independent saved sweeps; no pooling, smoothing, or replacement of measurements."
+}

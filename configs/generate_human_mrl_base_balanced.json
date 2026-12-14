@@ -1,0 +1,15 @@
+{
+  "checkpoint": "checkpoints/human_base_balanced.pth",
+  "output": "runs/human_mrl_base_balanced/sequences.fasta",
+  "task": "mrl",
+  "num_sequences": 1000,
+  "batch_size": 256,
+  "steps": 50,
+  "temperature": 1.0,
+  "guidance_scale": 7.0,
+  "guidance_temperature": 1.0,
+  "guidance_start": 0.3,
+  "seed": 1,
+  "device": "cuda",
+  "lengths_json": "configs/lengths/human_mrl.json"
+}

@@ -1,0 +1,222 @@
+[
+  {
+    "source": "analysis/biological_significance_human_25to100/analyze_biological_significance_human25to100_20260606_213741/uaug_per_sequence.csv",
+    "source_sha256": "6df7c3a667fbc20aab026361e7f2b068f190cea7bc23e7734121090c8ac1f30d",
+    "release": "results/figure_data/biological/uaug_per_sequence.csv",
+    "rows": 11368,
+    "retained_columns": [
+      "group",
+      "group_label",
+      "sequence_index",
+      "length",
+      "aug_total_count",
+      "proximal_aug_count",
+      "has_proximal_uaug",
+      "nearest_aug_distance_to_3prime"
+    ]
+  },
+  {
+    "source": "analysis/biological_significance_human_25to100/analyze_biological_significance_human25to100_20260606_213741/proximal_kmer_enrichment_3mer.csv",
+    "source_sha256": "fdbaa9cd61a4134aa72f69ec4ad2090641ad129033791dce031c613831293e68",
+    "release": "results/figure_data/biological/proximal_kmer_enrichment_3mer.csv",
+    "rows": 64,
+    "retained_columns": [
+      "kmer",
+      "high_frequency",
+      "low_frequency",
+      "guided_frequency",
+      "unguided_frequency",
+      "high_vs_low_log2_enrichment",
+      "guided_vs_unguided_log2_enrichment",
+      "direction_consistent",
+      "consistent_score"
+    ]
+  },
+  {
+    "source": "analysis/biological_significance_human_25to100/analyze_biological_significance_human25to100_20260606_213741/proximal_structure_profile.csv",
+    "source_sha256": "d3e5d22aa674f0854790b688d91e23cd479e616022a72c52cf1220d0dbbf2217",
+    "release": "results/figure_data/biological/proximal_structure_profile.csv",
+    "rows": 100,
+    "retained_columns": [
+      "group",
+      "group_label",
+      "position",
+      "mean_unpaired_probability"
+    ]
+  },
+  {
+    "source": "analysis/biological_constraint_guidance_human_50nt/evaluate_biological_constraint_guidance_human_50nt_20260702_184930/per_sequence_metrics.csv",
+    "source_sha256": "f5b269f3fe0d34d5b8eabb901e027ab2e4b40a3ba5eb433ac43423395c686f7b",
+    "release": "results/figure_data/constraints/per_sequence_metrics.csv",
+    "rows": 5000,
+    "retained_columns": [
+      "group",
+      "sequence_index",
+      "length",
+      "constraint",
+      "constraint_start_zero_based",
+      "constraint_match",
+      "guidance_enabled",
+      "independent_mrl",
+      "utr_insight_score",
+      "mfe",
+      "sequence"
+    ]
+  },
+  {
+    "source": "analysis/biological_constraint_guidance_human_50nt/evaluate_biological_constraint_guidance_human_50nt_20260702_184930/group_summary.csv",
+    "source_sha256": "4755707fa2fb85f3a60f58f131d11a1c034f0d14d2edf11c55cc875e9866cf75",
+    "release": "results/figure_data/constraints/group_summary.csv",
+    "rows": 5,
+    "retained_columns": [
+      "group",
+      "sequence_count",
+      "independent_mrl_mean",
+      "independent_mrl_median",
+      "utr_insight_mean",
+      "mfe_mean",
+      "mfe_median",
+      "constraint_satisfaction"
+    ]
+  },
+  {
+    "source": "analysis/denoising_step_ablation_human_25to100/evaluate_denoising_step_ablation_human_25to100_20260704_041124/all_per_sequence_metrics.csv",
+    "source_sha256": "229ac6621fdaaffaf74dd83f23ead09a58c68da63346e8a4fd04699c6f0148ed",
+    "release": "results/figure_data/denoising/all_per_sequence_metrics.csv",
+    "rows": 10000,
+    "retained_columns": [
+      "setting_id",
+      "mode",
+      "num_sampling_steps",
+      "sequence_index",
+      "length",
+      "guidance_enabled",
+      "independent_mrl",
+      "utr_insight_score",
+      "mfe",
+      "train_nn_distance",
+      "exact_train_duplicate"
+    ]
+  },
+  {
+    "source": "analysis/denoising_step_ablation_human_25to100/evaluate_denoising_step_ablation_human_25to100_20260704_041124/step_summary.csv",
+    "source_sha256": "a47596483869fd21ea870b6726fa22248cd20195eba520fa1ed79ee8a82aeb6d",
+    "release": "results/figure_data/denoising/step_summary.csv",
+    "rows": 10,
+    "retained_columns": [
+      "setting_id",
+      "mode",
+      "num_sampling_steps",
+      "guidance_enabled",
+      "sequence_count",
+      "independent_mrl_mean",
+      "independent_mrl_median",
+      "independent_mrl_p10",
+      "independent_mrl_p90",
+      "utr_insight_mean",
+      "utr_insight_median",
+      "four_mer_corr",
+      "diversity",
+      "diversity_median",
+      "unique_sequence_ratio",
+      "exact_duplicate_ratio",
+      "novelty",
+      "novelty_median",
+      "exact_train_duplicate_count",
+      "exact_train_duplicate_ratio",
+      "mfe_mean",
+      "mfe_median"
+    ]
+  },
+  {
+    "source": "analysis/denoising_step_ablation_human_25to100/evaluate_denoising_step_ablation_human_25to100_20260704_041124/denoising_steps_4mer_bootstrap_summary.csv",
+    "source_sha256": "ecccecbbafdaa9fafc1d141a98858d9a985ee79283d9fdfd76cc62a3dbaeaeb8",
+    "release": "results/figure_data/denoising/denoising_steps_4mer_bootstrap_summary.csv",
+    "rows": 10,
+    "retained_columns": [
+      "setting_id",
+      "mode",
+      "num_sampling_steps",
+      "original_four_mer_corr",
+      "bootstrap_mean",
+      "bootstrap_median",
+      "bootstrap_p025",
+      "bootstrap_p975",
+      "bootstrap_std",
+      "num_bootstrap"
+    ]
+  },
+  {
+    "source": "analysis/denoising_step_ablation_human_25to100/evaluate_denoising_step_ablation_human_25to100_20260704_041124/denoising_steps_4mer_bootstrap.csv",
+    "source_sha256": "9ae94754831e958c5969aa1f22a70e31f982bcb16550e61fd16f2f616a2b44d8",
+    "release": "results/figure_data/denoising/denoising_steps_4mer_bootstrap.csv",
+    "rows": 10000,
+    "retained_columns": [
+      "setting_id",
+      "mode",
+      "num_sampling_steps",
+      "bootstrap_index",
+      "four_mer_corr_bootstrap",
+      "bootstrap_sample_size",
+      "sequence_count"
+    ]
+  },
+  {
+    "source": "analysis/guidance_sensitivity_human_25to100/evaluate_guidance_sensitivity_human_25to100_20260702_233936/sweep_summary.csv",
+    "source_sha256": "c7f9898b9bee2979ed787a6e774f99a8595240d6d29be73d7cdcc9265841c805",
+    "release": "results/figure_data/sensitivity/sweep_summary.csv",
+    "rows": 14,
+    "retained_columns": [
+      "sweep_name",
+      "parameter_name",
+      "parameter_value",
+      "setting_id",
+      "is_default",
+      "guidance_scale",
+      "guidance_start_filled_fraction",
+      "guidance_temperature",
+      "guidance_enabled",
+      "sequence_count",
+      "independent_mrl_mean",
+      "independent_mrl_median",
+      "independent_mrl_p10",
+      "independent_mrl_p90",
+      "utr_insight_mean",
+      "utr_insight_median",
+      "four_mer_corr",
+      "diversity",
+      "diversity_median",
+      "unique_sequence_ratio",
+      "exact_duplicate_ratio",
+      "mfe_mean",
+      "mfe_median"
+    ]
+  },
+  {
+    "source": "analysis/guidance_interaction_human_25to100_3x3x3/interaction_summary.csv",
+    "source_sha256": "4c92c2622ecff359a9e75c00f4db3a0a41f1b3f9020a76f90489df62b7747a69",
+    "release": "results/figure_data/sensitivity/interaction_summary.csv",
+    "rows": 27,
+    "retained_columns": [
+      "setting_id",
+      "guidance_scale",
+      "guidance_start_filled_fraction",
+      "guidance_temperature",
+      "guidance_enabled",
+      "sequence_count",
+      "independent_mrl_mean",
+      "independent_mrl_median",
+      "independent_mrl_p10",
+      "independent_mrl_p90",
+      "utr_insight_mean",
+      "utr_insight_median",
+      "four_mer_corr",
+      "diversity",
+      "diversity_median",
+      "unique_sequence_ratio",
+      "exact_duplicate_ratio",
+      "mfe_mean",
+      "mfe_median"
+    ]
+  }
+]

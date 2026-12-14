@@ -1,0 +1,13 @@
+{
+  "human": {
+    "strict_load": true,
+    "fixed_seed_generation_identical": true
+  },
+  "fivespecies": {
+    "strict_load": true,
+    "fixed_seed_generation_identical": true
+  },
+  "mrl_evaluator": {
+    "standalone_export_predictions_identical": true
+  }
+}

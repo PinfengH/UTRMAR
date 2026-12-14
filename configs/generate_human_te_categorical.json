@@ -1,0 +1,15 @@
+{
+  "checkpoint": "checkpoints/human_categorical.pth",
+  "output": "runs/human_te_categorical/sequences.fasta",
+  "task": "te",
+  "num_sequences": 1000,
+  "batch_size": 256,
+  "steps": 1,
+  "temperature": 1.0,
+  "guidance_scale": 14.0,
+  "guidance_temperature": 1.0,
+  "guidance_start": 0.0,
+  "seed": 1,
+  "device": "cuda",
+  "lengths_json": "configs/lengths/human_te.json"
+}

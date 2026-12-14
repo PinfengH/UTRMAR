@@ -1,0 +1,12 @@
+{
+  "dataset": "fivespecies",
+  "task": "mrl",
+  "reference_fasta": "data/fivespecies/reference_mrl.fasta",
+  "output_dir": "runs/fast_seqprop_fivespecies_mrl",
+  "num_sequences": 1000,
+  "steps": 20,
+  "lr": 0.001,
+  "batch_size": 100,
+  "seed": 2013,
+  "device": "cuda"
+}

@@ -1,0 +1,180 @@
+# UTRMAR
+
+Code for **UTRMAR: Bridging Continuous Guidance and Local Control for 5′UTR Design** (KDD 2027).
+
+Pinfeng Huang, Xuchen Li, and Kaixiong Zhou — North Carolina State University.
+
+UTRMAR combines bidirectional masked autoregressive modeling, local continuous denoising,
+and soft future estimates for predictor-guided generation of 25–100 nt 5′UTRs.
+
+## Installation
+
+Use Python 3.10 and a separate environment. Install the appropriate PyTorch
+build for your CPU or CUDA environment, then install UTRMAR:
+
+```bash
+git clone https://github.com/PinfengH/UTRMAR.git
+cd UTRMAR
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e '.[plots,structure,predictors,test]'
+```
+
+Core release checks used Python 3.10 and PyTorch 2.6.0 on CPU.
+Large-scale training and guided sampling should use a CUDA GPU. Optional
+MOBO-5UTR, UTRGAN, and DDG integrations have additional dependencies;
+see [baseline instructions](docs/baselines.md).
+
+## Quick start
+
+This small, synthetic example checks the training → generation → evaluation
+workflow. It does **not** reproduce a paper result.
+
+```bash
+utrmar-train --config configs/demo_cpu.json
+utrmar-generate --checkpoint runs/demo/checkpoint-last.pth \
+  --output runs/demo/sequences.fasta --num-sequences 4 --length 25 \
+  --steps 2 --device cpu --prefix CUUUUC --suffix AAAACC
+utrmar-evaluate --fasta runs/demo/sequences.fasta \
+  --natural-reference examples/tiny.fasta --training-reference examples/tiny.fasta \
+  --output runs/demo/metrics.json --mfe
+```
+
+For pretrained generation, download the authors' portable inference weights:
+
+```bash
+python scripts/download_checkpoints.py
+utrmar-generate --checkpoint checkpoints/human.pth \
+  --output runs/human_unguided/sequences.fasta --num-sequences 1000 \
+  --length 50 --device cuda
+```
+
+The download script verifies SHA-256 checksums from
+[the checkpoint manifest](docs/checkpoints.json). Checkpoints are attached to
+[release v0.1.0](https://github.com/PinfengH/UTRMAR/releases/tag/v0.1.0), outside Git history.
+Use only trusted checkpoints: historical upstream checkpoints require Python
+pickle deserialization. [Assets and data instructions](docs/assets.md) explain
+which files are needed for each task.
+
+## Training and guidance
+
+Prepare the Human25–100 and FiveSpecies source datasets as described in
+[docs/assets.md](docs/assets.md). The public preparation script preserves
+sequence order, verifies the paper corpus, and reconstructs the reference
+cohorts from saved indices.
+
+```bash
+python scripts/prepare_paper_data.py \
+  --human-csv data/GSM4084997_varying_length_25to100.csv \
+  --fivespecies-fasta data/Fivespecies_species_energy_structure_energyNormalDist_214349sequence.fasta
+
+utrmar-train --config configs/train_human.json
+utrmar-train --config configs/train_fivespecies.json
+utrmar-train-mrl --config configs/train_mrl_evaluator.json
+```
+
+Training configurations are taken from saved run/checkpoint metadata.
+They request 300 generator epochs. The released Human checkpoint was selected
+by validation loss (epoch 254, counting from 1); FiveSpecies uses the last
+checkpoint (epoch 300). Filenames from older experiments are not used to infer
+these settings.
+
+After installing the external predictor assets:
+
+```bash
+utrmar-generate --config configs/generate_human_mrl.json
+utrmar-generate --config configs/generate_human_te.json
+utrmar-generate --config configs/generate_fivespecies_mrl.json
+utrmar-generate --config configs/generate_fivespecies_te.json
+```
+
+JSON files provide defaults; explicit CLI options override them. For example,
+add `--prefix CUUUUC` or `--suffix AAAACC` to constrain fixed positions.
+The main generation configurations use the original ordered length lists and
+seed 1. Different batch sizes, devices, or PyTorch versions can change sampled
+sequences despite using the same seed.
+
+## Evaluation
+
+The main MRL evaluator is trained separately and is not used for guidance.
+MTtrans3R supplies both the TE guidance objective and the main TE score.
+UTR-LM is an additional cross-predictor evaluator for both tasks.
+
+```bash
+utrmar-evaluate --fasta runs/human_mrl/sequences.fasta \
+  --natural-reference data/human/all.fasta \
+  --training-reference data/human/train.fasta \
+  --predictor mrl-evaluator --predictor-checkpoint checkpoints/mrl_evaluator.pth \
+  --device cuda --mfe --output runs/human_mrl/metrics.json
+```
+
+Select `--predictor mttrans3r`, `utrlm-mrl`, or `utrlm-te` for the other
+scores. Use one predictor per process because upstream ESM implementations
+share Python package names. Output includes per-sequence CSV measurements,
+summary JSON, input hashes, and the number of valid novelty comparisons.
+
+See [reproducibility details](docs/reproducibility.md) for metric definitions,
+reference populations, configuration mappings, and known limitations. Saved
+UTRMAR generated samples are in `results/samples/`; experimental logs and
+unrelated research scripts are excluded.
+
+## Paper figures and ablations
+
+Recreate the empirical figures directly from the saved numerical measurements:
+
+```bash
+python scripts/plot_biological_figures_main.py
+python scripts/plot_denoising_steps_main.py
+python scripts/plot_guidance_sensitivity_main.py
+python scripts/plot_structural_profiles.py
+```
+
+Outputs are PDF and PNG files in `figures/`. These commands do not train or
+sample models. The figure-data manifest records source hashes and retained
+columns; figure scripts retain the measurements and validate their consistency.
+
+To prepare new experiment runs, for example:
+
+```bash
+utrmar-sweep --base-config configs/generate_human_mrl.json \
+  --experiment denoising --output-dir runs/denoising
+```
+
+This writes explicit configurations without executing them. Add `--run` to
+sample. Other experiments are `guidance`, `joint-guidance`, `completion`, and
+`constraints`. Categorical-head and base-balanced masking configurations are
+provided separately. See [the paper-to-code map](docs/reproducibility.md).
+
+## Repository layout
+
+```text
+src/utrmar/       Model, training, generation, evaluation, and adapters
+configs/         Training/generation settings and saved reference indices
+scripts/         Asset preparation and figure reproduction
+integrations/    Optional RNA prefix-classifier integration
+results/         Saved figure measurements and UTRMAR generated samples
+docs/            Data, predictors, baselines, provenance, and validation notes
+tests/           Small CPU checks for core behaviors
+```
+
+## Citation
+
+```bibtex
+@inproceedings{huang2027utrmar,
+  title     = {UTRMAR: Bridging Continuous Guidance and Local Control for 5'UTR Design},
+  author    = {Huang, Pinfeng and Li, Xuchen and Zhou, Kaixiong},
+  booktitle = {Proceedings of the ACM SIGKDD Conference on Knowledge Discovery and Data Mining},
+  year      = {2027}
+}
+```
+
+## License and acknowledgments
+
+Original UTRMAR code is MIT-licensed. Optional UTR-LM adapters and DDG
+integration retain their respective GPL-3.0 and Apache-2.0 terms. External
+predictor code, pretrained weights, and datasets retain their own terms.
+See [NOTICE.md](NOTICE.md) before redistribution.
+
+We thank the authors of UTR-Insight, UTR-LM, UTRGAN/MTtrans3R, Fast SeqProp,
+MOBO-5UTR, DRAKES, and discrete diffusion guidance for their work.

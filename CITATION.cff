@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use UTRMAR, please cite the accompanying paper."
+type: software
+title: "UTRMAR: Bridging Continuous Guidance and Local Control for 5′UTR Design"
+version: 0.1.0
+date-released: 2026-12-14
+url: "https://github.com/PinfengH/UTRMAR"
+authors:
+  - family-names: Huang
+    given-names: Pinfeng
+  - family-names: Li
+    given-names: Xuchen
+  - family-names: Zhou
+    given-names: Kaixiong

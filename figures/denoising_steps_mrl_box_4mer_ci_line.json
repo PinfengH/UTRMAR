@@ -1,0 +1,145 @@
+{
+  "inputs": {
+    "sequences": {
+      "path": "results/figure_data/denoising/all_per_sequence_metrics.csv",
+      "sha256": "68002747b2e0bf9ee68eaf323ce7a912baab561c879e895e205fd9a3980a4408"
+    },
+    "summary": {
+      "path": "results/figure_data/denoising/step_summary.csv",
+      "sha256": "a47596483869fd21ea870b6726fa22248cd20195eba520fa1ed79ee8a82aeb6d"
+    },
+    "ci": {
+      "path": "results/figure_data/denoising/denoising_steps_4mer_bootstrap_summary.csv",
+      "sha256": "ecccecbbafdaa9fafc1d141a98858d9a985ee79283d9fdfd76cc62a3dbaeaeb8"
+    },
+    "bootstrap": {
+      "path": "results/figure_data/denoising/denoising_steps_4mer_bootstrap.csv",
+      "sha256": "9ae94754831e958c5969aa1f22a70e31f982bcb16550e61fd16f2f616a2b44d8"
+    }
+  },
+  "settings": [
+    {
+      "setting_id": "unguided_steps_1",
+      "sequence_count": 1000,
+      "mrl_mean": 4.2662053229808805,
+      "mrl_median": 3.7833997011184692,
+      "four_mer_corr": 0.1281982980789674,
+      "bootstrap_95_ci": [
+        0.12008443478378483,
+        0.13764605713591932
+      ],
+      "num_bootstrap": 1000
+    },
+    {
+      "setting_id": "guided_steps_1",
+      "sequence_count": 1000,
+      "mrl_mean": 4.889460570335388,
+      "mrl_median": 4.918416261672974,
+      "four_mer_corr": 0.2405829210681404,
+      "bootstrap_95_ci": [
+        0.22655846430747062,
+        0.2560607264403807
+      ],
+      "num_bootstrap": 1000
+    },
+    {
+      "setting_id": "unguided_steps_2",
+      "sequence_count": 1000,
+      "mrl_mean": 4.12669562125206,
+      "mrl_median": 3.8601006269454956,
+      "four_mer_corr": 0.3484323750755314,
+      "bootstrap_95_ci": [
+        0.32769445241710626,
+        0.3733722879074777
+      ],
+      "num_bootstrap": 1000
+    },
+    {
+      "setting_id": "guided_steps_2",
+      "sequence_count": 1000,
+      "mrl_mean": 5.343683533906937,
+      "mrl_median": 5.538371324539185,
+      "four_mer_corr": 0.5328076494326914,
+      "bootstrap_95_ci": [
+        0.5064673963410294,
+        0.5564881967534339
+      ],
+      "num_bootstrap": 1000
+    },
+    {
+      "setting_id": "unguided_steps_5",
+      "sequence_count": 1000,
+      "mrl_mean": 5.3914312696456905,
+      "mrl_median": 5.574107885360718,
+      "four_mer_corr": 0.8515647479123327,
+      "bootstrap_95_ci": [
+        0.8263838765002813,
+        0.8689689531237126
+      ],
+      "num_bootstrap": 1000
+    },
+    {
+      "setting_id": "guided_steps_5",
+      "sequence_count": 1000,
+      "mrl_mean": 5.877781466245652,
+      "mrl_median": 6.0433030128479,
+      "four_mer_corr": 0.7579646644133068,
+      "bootstrap_95_ci": [
+        0.7305334598823452,
+        0.7780932003545886
+      ],
+      "num_bootstrap": 1000
+    },
+    {
+      "setting_id": "unguided_steps_10",
+      "sequence_count": 1000,
+      "mrl_mean": 5.493539495706559,
+      "mrl_median": 5.769440412521362,
+      "four_mer_corr": 0.9223116956523628,
+      "bootstrap_95_ci": [
+        0.8999691284162644,
+        0.9318461884218237
+      ],
+      "num_bootstrap": 1000
+    },
+    {
+      "setting_id": "guided_steps_10",
+      "sequence_count": 1000,
+      "mrl_mean": 5.8993484146595,
+      "mrl_median": 6.108530282974243,
+      "four_mer_corr": 0.7463805756611936,
+      "bootstrap_95_ci": [
+        0.7083487260253873,
+        0.773002010693893
+      ],
+      "num_bootstrap": 1000
+    },
+    {
+      "setting_id": "unguided_steps_50",
+      "sequence_count": 1000,
+      "mrl_mean": 5.4504443929195405,
+      "mrl_median": 5.752267122268677,
+      "four_mer_corr": 0.9397867325742264,
+      "bootstrap_95_ci": [
+        0.920991348393782,
+        0.9446866612506455
+      ],
+      "num_bootstrap": 1000
+    },
+    {
+      "setting_id": "guided_steps_50",
+      "sequence_count": 1000,
+      "mrl_mean": 5.956000693321228,
+      "mrl_median": 6.12980318069458,
+      "four_mer_corr": 0.7568449461903953,
+      "bootstrap_95_ci": [
+        0.72169397578821,
+        0.7812531634278292
+      ],
+      "num_bootstrap": 1000
+    }
+  ],
+  "preserved": "All sequence scores, original correlations, and saved bootstrap percentile bounds.",
+  "boxplot": "Median and quartiles; 1.5-IQR whiskers; all outliers shown.",
+  "x_axis": "Equally spaced categorical step settings, as in the original figure."
+}

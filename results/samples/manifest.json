@@ -1,0 +1,42 @@
+{
+  "human_mrl_guided": {
+    "sha256": "5ce51ecc25d44526ecb02af64fd11b03703765540b7e58b95c39a6dd4880d55d",
+    "generation_seed": 1,
+    "lengths_json": "configs/lengths/human_mrl.json"
+  },
+  "human_mrl_unguided": {
+    "sha256": "3e85e1618c2fd266ca532fdf8454f2c4b54b972ccb9f1a4e2014cb7c6bcc25b1",
+    "generation_seed": 1,
+    "lengths_json": "configs/lengths/human_mrl.json"
+  },
+  "human_te_guided": {
+    "sha256": "391f273a7a0557f9d7093bfe5827141f989b8bf38dcc7f9d3e5a4accb4962f62",
+    "generation_seed": 1,
+    "lengths_json": "configs/lengths/human_te.json"
+  },
+  "human_te_unguided": {
+    "sha256": "3e85e1618c2fd266ca532fdf8454f2c4b54b972ccb9f1a4e2014cb7c6bcc25b1",
+    "generation_seed": 1,
+    "lengths_json": "configs/lengths/human_te.json"
+  },
+  "fivespecies_mrl_guided": {
+    "sha256": "bf96024917020a86a97d15f9e0f9a2f56ee3268a1450188ea9d903454edbae57",
+    "generation_seed": 1,
+    "lengths_json": "configs/lengths/fivespecies_mrl.json"
+  },
+  "fivespecies_mrl_unguided": {
+    "sha256": "df33762dc4288545d61fb0a0336b9adb8119031331b5597142b502705c52bf28",
+    "generation_seed": 1,
+    "lengths_json": "configs/lengths/fivespecies_mrl.json"
+  },
+  "fivespecies_te_guided": {
+    "sha256": "b18f3b0c61e3e2c7b3852a2bbc6c47eb0f1d973971e977c06820a33ec524d1f8",
+    "generation_seed": 1,
+    "lengths_json": "configs/lengths/fivespecies_te.json"
+  },
+  "fivespecies_te_unguided": {
+    "sha256": "2412f221ccdecaa9d27c6c2c13943612f808cc33c18bdff5d5f61abeee44fa86",
+    "generation_seed": 1,
+    "lengths_json": "configs/lengths/fivespecies_te.json"
+  }
+}

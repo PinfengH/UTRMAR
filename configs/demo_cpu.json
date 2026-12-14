@@ -1,0 +1,8 @@
+{
+  "fasta_path": "examples/tiny.fasta", "epochs": 1, "batch_size": 2,
+  "max_len": 32, "data_min_len": 25, "data_max_len": 32,
+  "hidden_dim": 16, "stage2_layers": 1, "num_heads": 2,
+  "head_hidden_dim": 32, "head_depth": 1, "diffusion_steps": 2,
+  "output_dir": "runs/demo", "logs_root": "runs/logs", "run_name": "demo",
+  "device": "cpu", "num_workers": 0
+}

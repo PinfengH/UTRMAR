@@ -1,0 +1,17 @@
+train: human_utr_25to100_mrl
+valid: human_utr_25to100_mrl
+tokenizer_name_or_path: human_utr_char
+cache_dir: ${cwd:}/cache/human_utr_25to100_mrl
+wrap: False
+streaming: False
+override_cache: False
+add_special_tokens: True
+input_csv: ${cwd:}/../data/GSM4084997_varying_length_25to100.csv
+allowed_set: human
+min_len: 25
+max_len: 100
+split_seed: 42
+train_fraction: 0.95
+label_col: rl
+label_col_pctile: 75
+num_classes: 2

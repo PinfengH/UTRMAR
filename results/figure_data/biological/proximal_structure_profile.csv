@@ -1,0 +1,101 @@
+group,group_label,position,mean_unpaired_probability
+human_high_mrl_anchor,Human high-MRL anchor,-20,0.4700176115538052
+human_high_mrl_anchor,Human high-MRL anchor,-19,0.47180384427905997
+human_high_mrl_anchor,Human high-MRL anchor,-18,0.4732790203503032
+human_high_mrl_anchor,Human high-MRL anchor,-17,0.4717055980024328
+human_high_mrl_anchor,Human high-MRL anchor,-16,0.4656342073100004
+human_high_mrl_anchor,Human high-MRL anchor,-15,0.47682649114684345
+human_high_mrl_anchor,Human high-MRL anchor,-14,0.47445454723702374
+human_high_mrl_anchor,Human high-MRL anchor,-13,0.4721641433187678
+human_high_mrl_anchor,Human high-MRL anchor,-12,0.4666416282604857
+human_high_mrl_anchor,Human high-MRL anchor,-11,0.4884150494598764
+human_high_mrl_anchor,Human high-MRL anchor,-10,0.5002455865291959
+human_high_mrl_anchor,Human high-MRL anchor,-9,0.4822494157881583
+human_high_mrl_anchor,Human high-MRL anchor,-8,0.4727402477739486
+human_high_mrl_anchor,Human high-MRL anchor,-7,0.48481216781888653
+human_high_mrl_anchor,Human high-MRL anchor,-6,0.47609140058694244
+human_high_mrl_anchor,Human high-MRL anchor,-5,0.4820317278143229
+human_high_mrl_anchor,Human high-MRL anchor,-4,0.5346105980054309
+human_high_mrl_anchor,Human high-MRL anchor,-3,0.6242392196460652
+human_high_mrl_anchor,Human high-MRL anchor,-2,0.6860563433003719
+human_high_mrl_anchor,Human high-MRL anchor,-1,0.8512532481169108
+human_low_mrl_anchor,Human low-MRL anchor,-20,0.44763501949267676
+human_low_mrl_anchor,Human low-MRL anchor,-19,0.452403831997008
+human_low_mrl_anchor,Human low-MRL anchor,-18,0.4488736042461334
+human_low_mrl_anchor,Human low-MRL anchor,-17,0.44437640865886596
+human_low_mrl_anchor,Human low-MRL anchor,-16,0.44054364466265
+human_low_mrl_anchor,Human low-MRL anchor,-15,0.45009296265588256
+human_low_mrl_anchor,Human low-MRL anchor,-14,0.43996950617497216
+human_low_mrl_anchor,Human low-MRL anchor,-13,0.44155609454417
+human_low_mrl_anchor,Human low-MRL anchor,-12,0.435147367495943
+human_low_mrl_anchor,Human low-MRL anchor,-11,0.44259123222248714
+human_low_mrl_anchor,Human low-MRL anchor,-10,0.456631629200982
+human_low_mrl_anchor,Human low-MRL anchor,-9,0.44385706378655787
+human_low_mrl_anchor,Human low-MRL anchor,-8,0.4370731739125458
+human_low_mrl_anchor,Human low-MRL anchor,-7,0.440328899910016
+human_low_mrl_anchor,Human low-MRL anchor,-6,0.45021786771258393
+human_low_mrl_anchor,Human low-MRL anchor,-5,0.46242404678063204
+human_low_mrl_anchor,Human low-MRL anchor,-4,0.5076619845046811
+human_low_mrl_anchor,Human low-MRL anchor,-3,0.5806119287719953
+human_low_mrl_anchor,Human low-MRL anchor,-2,0.6572521742556369
+human_low_mrl_anchor,Human low-MRL anchor,-1,0.829296440550158
+natural_reference,Natural reference,-20,0.4818848543301572
+natural_reference,Natural reference,-19,0.4830723146367899
+natural_reference,Natural reference,-18,0.46426670445408913
+natural_reference,Natural reference,-17,0.46350958058050346
+natural_reference,Natural reference,-16,0.4735437577775193
+natural_reference,Natural reference,-15,0.49068536578693683
+natural_reference,Natural reference,-14,0.47647945273116293
+natural_reference,Natural reference,-13,0.46573169617192317
+natural_reference,Natural reference,-12,0.4698069301873404
+natural_reference,Natural reference,-11,0.46642461165978805
+natural_reference,Natural reference,-10,0.46184155855310804
+natural_reference,Natural reference,-9,0.4423941142538508
+natural_reference,Natural reference,-8,0.4459778076889151
+natural_reference,Natural reference,-7,0.4693341114280275
+natural_reference,Natural reference,-6,0.47246275385276676
+natural_reference,Natural reference,-5,0.4758383645142158
+natural_reference,Natural reference,-4,0.5366074874054407
+natural_reference,Natural reference,-3,0.6252869149082995
+natural_reference,Natural reference,-2,0.6858726978771945
+natural_reference,Natural reference,-1,0.8459689933596459
+utrmar_unguided,UTRMAR (unguided),-20,0.4973168679924794
+utrmar_unguided,UTRMAR (unguided),-19,0.48745156539966084
+utrmar_unguided,UTRMAR (unguided),-18,0.4700427107548756
+utrmar_unguided,UTRMAR (unguided),-17,0.45881801665179295
+utrmar_unguided,UTRMAR (unguided),-16,0.46750409005468924
+utrmar_unguided,UTRMAR (unguided),-15,0.4748207204815682
+utrmar_unguided,UTRMAR (unguided),-14,0.48473990718228177
+utrmar_unguided,UTRMAR (unguided),-13,0.49066862664450256
+utrmar_unguided,UTRMAR (unguided),-12,0.49560572239205863
+utrmar_unguided,UTRMAR (unguided),-11,0.4896359135945457
+utrmar_unguided,UTRMAR (unguided),-10,0.47990696302020125
+utrmar_unguided,UTRMAR (unguided),-9,0.48131126047881295
+utrmar_unguided,UTRMAR (unguided),-8,0.4842122772180727
+utrmar_unguided,UTRMAR (unguided),-7,0.47663965623771715
+utrmar_unguided,UTRMAR (unguided),-6,0.4941028075434986
+utrmar_unguided,UTRMAR (unguided),-5,0.5095596622765548
+utrmar_unguided,UTRMAR (unguided),-4,0.5298029836350756
+utrmar_unguided,UTRMAR (unguided),-3,0.5965305824707314
+utrmar_unguided,UTRMAR (unguided),-2,0.6937046976503639
+utrmar_unguided,UTRMAR (unguided),-1,0.850677515838134
+utrmar_guided,UTRMAR (guided),-20,0.5106165208361062
+utrmar_guided,UTRMAR (guided),-19,0.5311386916953463
+utrmar_guided,UTRMAR (guided),-18,0.5369014970360806
+utrmar_guided,UTRMAR (guided),-17,0.5144474650046128
+utrmar_guided,UTRMAR (guided),-16,0.5090032798479602
+utrmar_guided,UTRMAR (guided),-15,0.5124822453733257
+utrmar_guided,UTRMAR (guided),-14,0.5065603486858488
+utrmar_guided,UTRMAR (guided),-13,0.5089190395141351
+utrmar_guided,UTRMAR (guided),-12,0.5067131858757966
+utrmar_guided,UTRMAR (guided),-11,0.4988539505860286
+utrmar_guided,UTRMAR (guided),-10,0.5045675297815696
+utrmar_guided,UTRMAR (guided),-9,0.5264927957178899
+utrmar_guided,UTRMAR (guided),-8,0.5326022326392602
+utrmar_guided,UTRMAR (guided),-7,0.5340230031597051
+utrmar_guided,UTRMAR (guided),-6,0.5354806825484316
+utrmar_guided,UTRMAR (guided),-5,0.5417475070390262
+utrmar_guided,UTRMAR (guided),-4,0.5724559259834182
+utrmar_guided,UTRMAR (guided),-3,0.6465093183062129
+utrmar_guided,UTRMAR (guided),-2,0.7350855068298534
+utrmar_guided,UTRMAR (guided),-1,0.8676968652990705

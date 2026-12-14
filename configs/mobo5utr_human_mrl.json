@@ -1,0 +1,16 @@
+{
+  "dataset": "human",
+  "task": "mrl",
+  "reference_fasta": "data/human/reference_mrl.fasta",
+  "output_dir": "runs/mobo5utr_human_mrl",
+  "dnabert_path": "third_party/dnabert3",
+  "num_sequences": 1000,
+  "num_initial": 512,
+  "rounds": 16,
+  "proposals_per_sequence": 16,
+  "feature_dim": 16,
+  "gp_train_size": 512,
+  "gp_maxiter": 75,
+  "seed": 2013,
+  "device": "cuda"
+}

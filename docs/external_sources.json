@@ -1,0 +1,30 @@
+{
+  "utr_insight": {
+    "repository": "https://github.com/pansaichao/UTR_Insight",
+    "inspected_revision": "0e4caf6d3bc2dc7d2fcf7ece047a732f870181b1"
+  },
+  "utrlm": {
+    "repository": "https://github.com/a96123155/UTR-LM",
+    "inspected_revision": "b77b589bf182eb9de6a1a5024fa09d44294d94fc"
+  },
+  "utrgan": {
+    "repository": "https://github.com/ciceklab/UTRGAN",
+    "inspected_revision": "003b278facf7f08752a0020c94d7b3dd8069aba4"
+  },
+  "ddg": {
+    "repository": "https://github.com/kuleshov-group/discrete-diffusion-guidance",
+    "inspected_revision": "edb0f8c28b7caeb4ea7a06a2fee8d74ab6da1661"
+  },
+  "drakes": {
+    "repository": "https://github.com/ChenyuWang-Monica/DRAKES",
+    "inspected_revision": "2d030ee33372aee8a81663aa0d9d8544c2458a27"
+  },
+  "seqprop": {
+    "repository": "https://github.com/johli/seqprop",
+    "inspected_revision": "61677a2bc469257b95231fd5f280f7eff2fb0b35"
+  },
+  "mobo5utr": {
+    "repository": "https://github.com/hmdlab/mobo5utr",
+    "inspected_revision": "cdbcfd0ccf8608b1b9ac79d9cf6d8ad3681c7c4f"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "human": {
+    "file": "human.pth",
+    "bytes": 25160538,
+    "sha256": "43d2995b02c7e794c7f09242f40562fc42be29fbf3754dc090003d9d18897c91",
+    "selected_epoch_zero_indexed": 253,
+    "original_checkpoint_sha256": "e77e9d383fcf719146e272cd6ddc21ca4762171750cbc20ba511eb5930ac9bd4",
+    "contents": "inference weights and configuration; optimizer and local paths removed"
+  },
+  "fivespecies": {
+    "file": "fivespecies.pth",
+    "bytes": 25167690,
+    "sha256": "ccbd7330af0d1c0bdcb49580b4bce73c558528601857c66744086596aa978d60",
+    "selected_epoch_zero_indexed": 299,
+    "original_checkpoint_sha256": "84be0ea1ad9153761abc06de4abed152389026c29c68cf0272e42878741b0705",
+    "contents": "inference weights and configuration; optimizer and local paths removed"
+  },
+  "mrl_evaluator": {
+    "file": "mrl_evaluator.pth",
+    "bytes": 25436274,
+    "sha256": "a18cbeb7eee2b46f93a6c2800fccf19bd444fb3192e94445143f6ad61a0bfeee",
+    "selected_epoch_zero_indexed": 30,
+    "original_checkpoint_sha256": "2c9444edfb551e860fd4494f8a7c1af94930809c7a57b84a475656566522c807",
+    "contents": "inference weights and configuration; optimizer and local paths removed"
+  }
+}

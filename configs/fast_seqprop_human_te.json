@@ -1,0 +1,12 @@
+{
+  "dataset": "human",
+  "task": "te",
+  "reference_fasta": "data/human/reference_te.fasta",
+  "output_dir": "runs/fast_seqprop_human_te",
+  "num_sequences": 1000,
+  "steps": 20,
+  "lr": 0.001,
+  "batch_size": 100,
+  "seed": 2013,
+  "device": "cuda"
+}

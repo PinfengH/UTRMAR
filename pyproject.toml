@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "utrmar"
+version = "0.1.0"
+description = "UTRMAR: Bridging Continuous Guidance and Local Control for 5'UTR Design"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT AND GPL-3.0-only"
+license-files = ["LICENSE", "licenses/*.txt", "NOTICE.md"]
+authors = [{name = "Pinfeng Huang"}, {name = "Xuchen Li"}, {name = "Kaixiong Zhou"}]
+dependencies = ["torch>=2.3,<2.7", "numpy>=1.24,<3", "pandas>=2,<3", "tqdm>=4.65", "tensorboard>=2.14"]
+
+[project.urls]
+Repository = "https://github.com/PinfengH/UTRMAR"
+Issues = "https://github.com/PinfengH/UTRMAR/issues"
+
+[project.optional-dependencies]
+predictors = ["scikit-learn>=1.3,<2", "scipy>=1.10,<2", "einops>=0.7,<1"]
+plots = ["matplotlib>=3.8,<3.11"]
+structure = ["ViennaRNA>=2.6,<3"]
+test = ["pytest>=8,<10"]
+mobo = ["botorch==0.8.5", "gpytorch==1.10", "transformers==4.30.2"]
+
+[project.scripts]
+utrmar-train = "utrmar.train:cli"
+utrmar-generate = "utrmar.generate:main"
+utrmar-evaluate = "utrmar.evaluate:main"
+utrmar-prepare-data = "utrmar.prepare_data:main"
+utrmar-train-mrl = "utrmar.train_mrl_evaluator:cli"
+utrmar-sweep = "utrmar.experiments.sweep:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
