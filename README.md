@@ -14,6 +14,7 @@ through local continuous denoising. Soft estimates for unresolved positions let
 a sequence-level predictor guide the active token before it is committed.
 
 [Installation](#installation) · [Quick start](#quick-start) ·
+[Pretrained weights](https://github.com/PinfengH/UTRMAR/releases/tag/v0.1.0) ·
 [Training](#training-and-guidance) · [Paper figures](figures/README.md) ·
 [Citation](#citation)
 
@@ -38,8 +39,37 @@ see [baseline instructions](docs/baselines.md).
 
 ## Quick start
 
+### Generate with pretrained models
+
+Download the two paper generators and the separately trained MRL evaluator
+from [release v0.1.0](https://github.com/PinfengH/UTRMAR/releases/tag/v0.1.0).
+The download script verifies each file's SHA-256 checksum. No training is needed:
+
+```bash
+python scripts/download_checkpoints.py
+utrmar-generate --checkpoint checkpoints/human.pth \
+  --output runs/human_unguided/sequences.fasta --num-sequences 1000 \
+  --length 50 --device cuda
+```
+
+| Checkpoint | Purpose | Size |
+|---|---|---:|
+| [human.pth](https://github.com/PinfengH/UTRMAR/releases/download/v0.1.0/human.pth) | Human25–100 generator | 25.16 MB |
+| [fivespecies.pth](https://github.com/PinfengH/UTRMAR/releases/download/v0.1.0/fivespecies.pth) | FiveSpecies generator | 25.17 MB |
+| [mrl_evaluator.pth](https://github.com/PinfengH/UTRMAR/releases/download/v0.1.0/mrl_evaluator.pth) | Separately trained MRL evaluator | 25.44 MB |
+
+Use `checkpoints/fivespecies.pth` for the FiveSpecies generator. These are full
+FP32 inference weights with model configuration; optimizer state and original
+machine paths are excluded. They are hosted as release assets outside Git history.
+For guidance, install the external predictor assets described in
+[docs/assets.md](docs/assets.md). Checkpoint hashes and selection epochs are
+recorded in [the checkpoint manifest](docs/checkpoints.json).
+
+### Optional CPU training demo
+
 This small, synthetic example checks the training → generation → evaluation
-workflow. It does **not** reproduce a paper result.
+workflow. It does **not** reproduce a paper result. Here `checkpoint-last.pth`
+is created locally by the one-epoch demo training run:
 
 ```bash
 utrmar-train --config configs/demo_cpu.json
@@ -51,19 +81,6 @@ utrmar-evaluate --fasta runs/demo/sequences.fasta \
   --output runs/demo/metrics.json --mfe
 ```
 
-Pretrained weights are not currently published with this code release. Train a
-checkpoint using the configurations below, then provide its path for generation:
-
-```bash
-utrmar-generate --checkpoint runs/train_human/checkpoint-best.pth \
-  --output runs/human_unguided/sequences.fasta --num-sequences 1000 \
-  --length 50 --device cuda
-```
-
-Use the checkpoint path produced by your training run. The saved numerical
-measurements and generated FASTA samples can be inspected without model weights.
-[The checkpoint manifest](docs/checkpoints.json) records the authors' local
-inference exports for provenance; it does not indicate download availability.
 Use only trusted checkpoints: historical upstream checkpoints require Python
 pickle deserialization. [Assets and data instructions](docs/assets.md) explain
 which files are needed for each task.
@@ -96,6 +113,11 @@ They request 300 generator epochs. The paper's Human checkpoint was selected
 by validation loss (epoch 254, counting from 1); FiveSpecies uses the last
 checkpoint (epoch 300). Filenames from older experiments are not used to infer
 these settings.
+
+Training writes `checkpoint-last.pth` after every completed epoch and updates
+`checkpoint-best.pth` when validation loss improves. To use your own trained
+model instead of a released weight file, pass its checkpoint path to
+`utrmar-generate --checkpoint`.
 
 After installing the external predictor assets:
 

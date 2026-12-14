@@ -31,17 +31,24 @@ predictor pretraining datasets are disjoint.
 
 ## Authors' checkpoints
 
-The authors' pretrained weights are not currently publicly downloadable. The
-manifest `docs/checkpoints.json` records the following locally prepared exports
-for provenance:
+The authors' pretrained weights are available as assets in
+[release v0.1.0](https://github.com/PinfengH/UTRMAR/releases/tag/v0.1.0).
+Download all three into `checkpoints/` and verify their SHA-256 hashes with:
+
+```bash
+python scripts/download_checkpoints.py
+```
+
+The manifest `docs/checkpoints.json` records file sizes, checksums, and selected
+epochs. The total download is approximately 75.76 MB.
 
 | File | Purpose |
 |---|---|
-| `human.pth` | Human25–100 generator |
-| `fivespecies.pth` | FiveSpecies generator |
-| `mrl_evaluator.pth` | Separately trained MRL evaluator |
+| [human.pth](https://github.com/PinfengH/UTRMAR/releases/download/v0.1.0/human.pth) | Human25–100 generator |
+| [fivespecies.pth](https://github.com/PinfengH/UTRMAR/releases/download/v0.1.0/fivespecies.pth) | FiveSpecies generator |
+| [mrl_evaluator.pth](https://github.com/PinfengH/UTRMAR/releases/download/v0.1.0/mrl_evaluator.pth) | Separately trained MRL evaluator |
 
-These are inference exports of existing checkpoints. Model tensors are retained;
+These are FP32 inference exports of existing checkpoints. Model tensors are retained;
 optimizer state and original machine paths are removed. The MRL export embeds
 the generator architecture configuration so it does not depend on an old
 training checkpoint path. To resume an interrupted training run, use its full
@@ -49,8 +56,9 @@ training checkpoint instead of these inference exports.
 
 You can train your own models using the configurations in `configs/`. Update
 the checkpoint paths in generation and evaluation commands to those training
-outputs. `scripts/download_checkpoints.py` verifies matching local exports;
-downloads require an explicitly specified GitHub release that contains the assets.
+outputs. `scripts/download_checkpoints.py` verifies existing files before skipping
+them and refuses to overwrite a file with a different checksum. Use
+`--output-dir` to choose another download directory.
 
 ## External predictors
 

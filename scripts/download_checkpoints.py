@@ -1,4 +1,4 @@
-"""Verify local inference exports, or download them from a specified asset release."""
+"""Download the authors' inference checkpoints and verify their SHA-256 hashes."""
 import argparse
 import hashlib
 import json
@@ -11,15 +11,10 @@ import urllib.request
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output-dir', type=Path, default=Path('checkpoints'))
-    parser.add_argument('--release-tag', help='Published GitHub release containing the checkpoint assets')
+    parser.add_argument('--release-tag', default='v0.1.0', help='GitHub asset release (default: v0.1.0)')
     args=parser.parse_args()
     root=Path(__file__).resolve().parents[1]
     manifest=json.loads((root/'docs/checkpoints.json').read_text())
-    missing=[entry['file'] for entry in manifest.values() if not (args.output_dir/entry['file']).exists()]
-    if missing and not args.release_tag:
-        parser.error('Pretrained weights are not bundled with the code. Provide matching local exports, '
-                     'or use --release-tag only after an asset release has been published. '
-                     'Missing: '+', '.join(missing))
     args.output_dir.mkdir(parents=True,exist_ok=True)
     for entry in manifest.values():
         target=args.output_dir/entry['file']
