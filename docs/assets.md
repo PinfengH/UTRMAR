@@ -31,7 +31,9 @@ predictor pretraining datasets are disjoint.
 
 ## Authors' checkpoints
 
-`python scripts/download_checkpoints.py` downloads:
+The authors' pretrained weights are not currently publicly downloadable. The
+manifest `docs/checkpoints.json` records the following locally prepared exports
+for provenance:
 
 | File | Purpose |
 |---|---|
@@ -44,6 +46,11 @@ optimizer state and original machine paths are removed. The MRL export embeds
 the generator architecture configuration so it does not depend on an old
 training checkpoint path. To resume an interrupted training run, use its full
 training checkpoint instead of these inference exports.
+
+You can train your own models using the configurations in `configs/`. Update
+the checkpoint paths in generation and evaluation commands to those training
+outputs. `scripts/download_checkpoints.py` verifies matching local exports;
+downloads require an explicitly specified GitHub release that contains the assets.
 
 ## External predictors
 

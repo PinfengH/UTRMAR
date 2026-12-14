@@ -41,18 +41,19 @@ utrmar-evaluate --fasta runs/demo/sequences.fasta \
   --output runs/demo/metrics.json --mfe
 ```
 
-For pretrained generation, download the authors' portable inference weights:
+Pretrained weights are not currently published with this code release. Train a
+checkpoint using the configurations below, then provide its path for generation:
 
 ```bash
-python scripts/download_checkpoints.py
-utrmar-generate --checkpoint checkpoints/human.pth \
+utrmar-generate --checkpoint runs/train_human/checkpoint-best.pth \
   --output runs/human_unguided/sequences.fasta --num-sequences 1000 \
   --length 50 --device cuda
 ```
 
-The download script verifies SHA-256 checksums from
-[the checkpoint manifest](docs/checkpoints.json). Checkpoints are attached to
-[release v0.1.0](https://github.com/PinfengH/UTRMAR/releases/tag/v0.1.0), outside Git history.
+Use the checkpoint path produced by your training run. The saved numerical
+measurements and generated FASTA samples can be inspected without model weights.
+[The checkpoint manifest](docs/checkpoints.json) records the authors' local
+inference exports for provenance; it does not indicate download availability.
 Use only trusted checkpoints: historical upstream checkpoints require Python
 pickle deserialization. [Assets and data instructions](docs/assets.md) explain
 which files are needed for each task.
@@ -75,7 +76,7 @@ utrmar-train-mrl --config configs/train_mrl_evaluator.json
 ```
 
 Training configurations are taken from saved run/checkpoint metadata.
-They request 300 generator epochs. The released Human checkpoint was selected
+They request 300 generator epochs. The paper's Human checkpoint was selected
 by validation loss (epoch 254, counting from 1); FiveSpecies uses the last
 checkpoint (epoch 300). Filenames from older experiments are not used to infer
 these settings.
