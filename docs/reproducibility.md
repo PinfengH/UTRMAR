@@ -75,8 +75,10 @@ for resuming optimizer state.
 `results/figure_data/provenance.json` records hashes of the original source
 files and the columns retained in this release. The scripts use actual saved
 measurements, not values digitized from screenshots. They can recreate plots
-without running model inference. Diagrams authored in PowerPoint are not
-represented as computed scientific figures in this repository.
+without running model inference. The training and inference diagrams are
+author-provided PNGs, separate from the computed scientific plots.
+`scripts/prepare_diagram_previews.py` embeds their original bytes into white SVG
+canvases for readable GitHub previews; it does not redraw the diagrams.
 
 One inherited metadata discrepancy is retained explicitly: the saved
 `unconstrained_unguided` constraint-experiment rows have `guidance_enabled=True`,

@@ -7,6 +7,16 @@ Pinfeng Huang, Xuchen Li, and Kaixiong Zhou — North Carolina State University.
 UTRMAR combines bidirectional masked autoregressive modeling, local continuous denoising,
 and soft future estimates for predictor-guided generation of 25–100 nt 5′UTRs.
 
+[![UTRMAR overview: masked sequence generation, local continuous denoising, and soft-future reward guidance.](figures/denoise_readme.svg)](figures/denoise.png)
+
+**Guided generation.** At each generation step, UTRMAR refines an active nucleotide
+through local continuous denoising. Soft estimates for unresolved positions let
+a sequence-level predictor guide the active token before it is committed.
+
+[Installation](#installation) · [Quick start](#quick-start) ·
+[Training](#training-and-guidance) · [Paper figures](figures/README.md) ·
+[Citation](#citation)
+
 ## Installation
 
 Use Python 3.10 and a separate environment. Install the appropriate PyTorch
@@ -59,6 +69,12 @@ pickle deserialization. [Assets and data instructions](docs/assets.md) explain
 which files are needed for each task.
 
 ## Training and guidance
+
+[![UTRMAR training: masked context encoding, noisy token embeddings, local denoising, and two training losses.](figures/pipeline_readme.svg)](figures/pipeline.png)
+
+**Training objective.** A masked sequence provides bidirectional context for
+denoising a target nucleotide embedding. The model learns nucleotide prediction
+and clean-embedding reconstruction jointly.
 
 Prepare the Human25–100 and FiveSpecies source datasets as described in
 [docs/assets.md](docs/assets.md). The public preparation script preserves
@@ -122,6 +138,11 @@ unrelated research scripts are excluded.
 
 ## Paper figures and ablations
 
+Browse the [complete figure gallery](figures/README.md) for the two method
+diagrams, biological analyses, constrained generation, denoising ablation,
+guidance sensitivity, and appendix structural profiles. The original method
+diagram PNGs are included at full resolution; click a preview to open its source.
+
 Recreate the empirical figures directly from the saved numerical measurements:
 
 ```bash
@@ -155,6 +176,7 @@ configs/         Training/generation settings and saved reference indices
 scripts/         Asset preparation and figure reproduction
 integrations/    Optional RNA prefix-classifier integration
 results/         Saved figure measurements and UTRMAR generated samples
+figures/         Paper diagrams, experimental plots, and a figure gallery
 docs/            Data, predictors, baselines, provenance, and validation notes
 tests/           Small CPU checks for core behaviors
 ```
